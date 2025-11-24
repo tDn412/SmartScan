@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Scan &amp; Note</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#4A90E2",
+            "background-light": "#F7F8FA",
+            "background-dark": "#101622",
+          },
+          fontFamily: {
+            "display": ["Lexend", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "0.75rem",
+            "xl": "1rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
+<h1 class="text-[#212121] dark:text-white text-xl font-bold leading-tight tracking-tight flex-1">Smart Scan &amp; Note</h1>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 w-10 bg-transparent text-[#212121] dark:text-white">
+<span class="material-symbols-outlined text-3xl">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Search Bar -->
+<div class="px-4 py-3 sticky top-[68px] z-10 bg-background-light dark:bg-background-dark">
+<label class="flex flex-col min-w-40 h-14 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-full h-full shadow-sm">
+<div class="text-[#BDBDBD] flex border-none bg-white dark:bg-gray-800 items-center justify-center pl-5 rounded-l-full border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-full text-[#212121] dark:text-white focus:outline-0 focus:ring-0 border-none bg-white dark:bg-gray-800 focus:border-none h-full placeholder:text-[#BDBDBD] px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search notes..." value=""/>
+</div>
+</label>
+</div>
+<main class="flex-grow">
+<!-- Section Header -->
+<h2 class="text-[#212121] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Recent Notes</h2>
+<!-- Image Grid -->
+<div class="grid grid-cols-[repeat(auto-fit,minmax(158px,1fr))] gap-4 p-4">
+<div class="flex flex-col gap-3 pb-3 relative">
+<div class="w-full bg-center bg-no-repeat aspect-[3/4] bg-cover rounded-lg" data-alt="Scanned page from a biology textbook with diagrams of a cell." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAVvwn-wyxnBDBbNfjUPDNWl1opSZ2M_fpHwe2ITvTswqiFC51nwaUtPIX2wDspvPtIcArW7arMUjpWLikrkgxjlR64YdxoNu1abhh62BsK6hcEeawYN9yGoVKnopMpzJYGR_J5lQn2ibzBmt5oYiXtOO2-p-ALenxvxSSsxYdeIqCSn358IHhbuzuVcPUD9laW2khPt_68qdX2lXpKDVfcx8lDp_S1bXmE9HpjHgcuieoBTH6HsRbVvdcqES0cxbfUBhjLqB1n77Y");'></div>
+<button class="absolute top-2 right-2 flex items-center justify-center h-8 w-8 rounded-full bg-black/30 text-white backdrop-blur-sm">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+<div>
+<p class="text-[#212121] dark:text-white text-base font-medium leading-normal">Biology Lecture - Ch. 4</p>
+<p class="text-[#BDBDBD] dark:text-gray-400 text-sm font-normal leading-normal">Scanned: Oct 26, 2023</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3 relative">
+<div class="w-full bg-center bg-no-repeat aspect-[3/4] bg-cover rounded-lg" data-alt="Handwritten notes on lined paper about a history assignment." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCLsP5K2rfAdkuV71j638sTZ1sDBBvdP5qEQbU4Jwme8FxCNdUerkzvwiTPgBrP3kzAIaSzqoHIJGtf9sKey5trkMPkTNnCIfOzey3mslvx_5AORdWv2Kukb7XCEAzXGG39TmUUybHtpAi-o6ILfEqw0dfP_30zLWP6X7DDuJK4u_Wz5ZcTBOMPbRZELTPLkNsAJLvHL7NHIJecflD76N-RI46--_f-9ko5njHcDXBYVzKqaMQdaardhR8NiythIT0q-QKzG6J773E");'></div>
+<button class="absolute top-2 right-2 flex items-center justify-center h-8 w-8 rounded-full bg-black/30 text-white backdrop-blur-sm">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+<div>
+<p class="text-[#212121] dark:text-white text-base font-medium leading-normal">History Assignment Notes</p>
+<p class="text-[#BDBDBD] dark:text-gray-400 text-sm font-normal leading-normal">Scanned: Oct 25, 2023</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3 relative">
+<div class="w-full bg-center bg-no-repeat aspect-[3/4] bg-cover rounded-lg" data-alt="An open law book with a highlighted section on contract law." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAd-2xW1YzG3dJE8rIu4AkWc24cAUIbQiWkRoKz9WGbhF7uV4iecKLSRxBn8Cg6RMawKRxDnbhC6f789xvBY8bBBuifsP8wDKtM8d2Loq8bmJO0S_9t2oisZiILcmttG-UPMp4PLAI1PCwuDbHOvUKty-zaUNARKNs4GNSq13s9Km41LbA0FoMh2LvNE0Ep0a8MK7-_bENtRVVVoPFT35EpoOSMkDzRgHcfTXdLQpWVEB3jnwBcelt7kP5XZ28b9ZjIEFPjC77tuwQ");'></div>
+<button class="absolute top-2 right-2 flex items-center justify-center h-8 w-8 rounded-full bg-black/30 text-white backdrop-blur-sm">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+<div>
+<p class="text-[#212121] dark:text-white text-base font-medium leading-normal">Contract Law Reading</p>
+<p class="text-[#BDBDBD] dark:text-gray-400 text-sm font-normal leading-normal">Scanned: Oct 24, 2023</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3 relative">
+<div class="w-full bg-center bg-no-repeat aspect-[3/4] bg-cover rounded-lg" data-alt="A physics lab report with charts and equations on a clipboard." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAY_b47rGYruDU_eyINjZ8T6H2-9B6k_N6-JsSvNFv8rcEcemC8FAHC6VWvpWR-Xq_qfwyIme2fz_DgXd5hQdOQPoY0u3EM_aEiwU8IlC40IVwONstjjx3-X97S17yu4PmtT1wOoGyX-0xNyRuqhZZZTlhoYM44QF1G4kXCz1iqnDTVn20jHJIJTf61l3dz_WBB-VG6hyvPhzChkGwiBJwPyafutvlxc6DbQay2x5b6osbrQ39HUbljkzbwoq6xvhg-HMEMBmlSKro");'></div>
+<button class="absolute top-2 right-2 flex items-center justify-center h-8 w-8 rounded-full bg-black/30 text-white backdrop-blur-sm">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+<div>
+<p class="text-[#212121] dark:text-white text-base font-medium leading-normal">Physics Lab Report</p>
+<p class="text-[#BDBDBD] dark:text-gray-400 text-sm font-normal leading-normal">Scanned: Oct 22, 2023</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3 relative">
+<div class="w-full bg-center bg-no-repeat aspect-[3/4] bg-cover rounded-lg" data-alt="Scanned page of a calculus textbook with complex equations." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBOMEESwNVMT5HmsAUMD-F0WqZUC4mnB5M9YoIbVLBHOGwB3vuvPcFfMws-VTe33ILq-m2HexaDeAstMNKNYlHj5kPi-H4NsQHi9ngCJwwpVV9UpuPIxMbQQ0YYimAsenrweMldEcDxaxEJPBQzkIhzYp9WsR3UtPgtq6nJ0BDwyPUxshddALaY55ZfABGR1ra8ND1SIleUu76WWpy4yPNur4VPvkq2wANMnjuMibXnr9yMSA_PdJ8Uzm8I3SAoguBwe09pBiaSpuc");'></div>
+<button class="absolute top-2 right-2 flex items-center justify-center h-8 w-8 rounded-full bg-black/30 text-white backdrop-blur-sm">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+<div>
+<p class="text-[#212121] dark:text-white text-base font-medium leading-normal">Calculus Problem Set</p>
+<p class="text-[#BDBDBD] dark:text-gray-400 text-sm font-normal leading-normal">Scanned: Oct 21, 2023</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3 relative">
+<div class="w-full bg-center bg-no-repeat aspect-[3/4] bg-cover rounded-lg" data-alt="A chemistry study guide with molecular structures." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCuE0lWFluLxn3iinlaAKV19hwOaaWLFg9VvSsc_K2bDBwLlDqpTAZ5_nmni43evYgnv2T3Sg31i4ozKIZ-5vUT5pmWyMH-DWHRKYMsqrDyn0RYIcZvNchfCtnwhBAOz2BxTepXlcC7lx2tefntfM_iBeANWH1MdEUeSwWZwkNkayvAve5sqY6zWNbBl6w9BhTfcDj0wUlYWSe1XMhS63ZQtIFJKeUqZoSQzZq2t8hbS4aipTQgrHuj4n8-nr-0W8DM21AF5SDqOvg");'></div>
+<button class="absolute top-2 right-2 flex items-center justify-center h-8 w-8 rounded-full bg-black/30 text-white backdrop-blur-sm">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+<div>
+<p class="text-[#212121] dark:text-white text-base font-medium leading-normal">Chemistry Study Guide</p>
+<p class="text-[#BDBDBD] dark:text-gray-400 text-sm font-normal leading-normal">Scanned: Oct 20, 2023</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Empty space for FAB -->
+<div class="h-24"></div>
+<!-- Floating Action Button (FAB) -->
+<div class="fixed bottom-6 right-6 z-20">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-16 w-16 bg-primary text-white shadow-lg">
+<span class="material-symbols-outlined text-4xl">photo_camera</span>
+</button>
+</div>
+</div>
+</body></html>

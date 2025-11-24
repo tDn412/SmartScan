@@ -1,0 +1,93 @@
+Project Handoff: Smart Scan & Note Backend Infrastructure
+Project Goal: A serverless Android application that scans documents, extracts text using AI, and displays the history via a Hybrid UI (Jetpack Compose + WebView).
+
+1. AWS Cloud Resources (Deployed & Ready)
+The backend is fully configured in Region: ap-southeast-1 (Singapore) (or the specific region you chose).
+
+A. Storage (S3)
+Bucket Name: smart-scan-upload-123
+
+Configuration:
+
+CORS Enabled: Allows GET, PUT, POST from any origin (*).
+
+Permissions: Public Access Blocking is OFF; Bucket Policy configured for GetObject access (images are publicly readable for the UI).
+
+Role: Stores uploaded images from the App and acts as the trigger for AI processing.
+
+B. Database (DynamoDB)
+Table Name: NotesTable
+
+Partition Key: note_id (String)
+
+Schema: NoSQL (flexible), currently storing:
+
+file_name: Name of the file in S3.
+
+s3_url: Public URL of the image.
+
+content: Extracted text from Amazon Textract.
+
+created_at: Timestamp.
+
+status: Processing status.
+
+C. Compute & AI (AWS Lambda)
+Function: ProcessScanNote (The AI Worker)
+
+Trigger: Automatically fires when a new file is uploaded to the S3 bucket.
+
+Action: Calls Amazon Textract to perform OCR (Optical Character Recognition).
+
+Output: Writes the extracted text and metadata into NotesTable.
+
+Function: GetNotes (The API Handler)
+
+Action: Scans NotesTable and returns the data list as JSON.
+
+Configuration: Includes CORS headers (Access-Control-Allow-Origin: *) to allow WebView access.
+
+D. API Gateway (The Bridge)
+Type: HTTP API.
+
+Invoke URL: https://wjkndm28v0.execute-api.ap-southeast-1.amazonaws.com
+
+Route: ANY / linked to the GetNotes Lambda.
+
+CORS: Enabled for all origins (*).
+
+2. UI Assets (Frontend)
+Three HTML files have been generated (via Stitch) to be used inside the Android WebView. These files need to be placed in app/src/main/assets:
+
+home_dashboard.html: The main list view. Contains JS logic to fetch data from the API Gateway URL above.
+
+note_detail_view.html: View for specific note details (text/image).
+
+scan_interface.html: (Optional/Reference) Visual design for the camera interface.
+
+3. Implementation Requirements for Android App
+The Android App needs to handle the following logic using Kotlin and Jetpack Compose:
+
+Permissions: Request Internet and Camera permissions in AndroidManifest.xml.
+
+AWS Amplify Setup:
+
+Initialize Amplify with Auth and Storage plugins.
+
+Connect to the existing backend resources.
+
+Navigation Logic (Hybrid):
+
+Home Screen: A WebView loading file:///android_asset/home_dashboard.html. It must inject a JavascriptInterface to listen for the "Camera" button click.
+
+Scan Screen: A Native Jetpack Compose + CameraX screen (not WebView) to capture the photo.
+
+Upload Logic:
+
+On capture, upload the image directly to the S3 bucket (smart-scan-upload-123) using Amplify Storage.
+
+Note: No need to call an API to save the note; the S3 upload automatically triggers the backend processing.
+
+Refresh Logic:
+
+After upload success, pop back to the Home Screen and trigger a WebView reload to fetch the new data from the API.

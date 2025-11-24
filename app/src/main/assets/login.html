@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartScan Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js/dist/amazon-cognito-identity.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-[#121212] text-white min-h-screen flex flex-col items-center justify-center p-4 overflow-y-auto py-12">
+
+    <div class="w-full max-w-md">
+        <!-- Logo -->
+        <div class="text-center mb-8">
+            <div
+                class="w-16 h-16 bg-blue-600 rounded-2xl mx-auto flex items-center justify-center mb-4 shadow-lg shadow-blue-500/30">
+                <span class="material-symbols-outlined text-3xl text-white">Document Scanner</span>
+            </div>
+            <h1 class="text-3xl font-bold">Smart Scan</h1>
+            <p class="text-gray-400 mt-2">Welcome back!</p>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginForm" class="glass rounded-3xl p-8">
+            <h2 class="text-xl font-semibold mb-6">Sign In</h2>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Email</label>
+                    <input type="email" id="loginEmail"
+                        class="w-full bg-[#1E1E1E] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors text-white"
+                        placeholder="name@example.com">
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Password</label>
+                    <input type="password" id="loginPassword"
+                        class="w-full bg-[#1E1E1E] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors text-white"
+                        placeholder="••••••••">
+                </div>
+
+                <button onclick="handleLogin()"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-xl transition-all shadow-lg shadow-blue-600/20 mt-2">
+                    Sign In
+                </button>
+            </div>
+
+            <p class="text-center text-gray-400 text-sm mt-6">
+                Don't have an account?
+                <button onclick="toggleForm('signup')" class="text-blue-400 font-medium hover:text-blue-300">Sign
+                    Up</button>
+            </p>
+        </div>
+
+        <!-- Signup Form (Hidden) -->
+        <div id="signupForm" class="glass rounded-3xl p-8 hidden">
+            <h2 class="text-xl font-semibold mb-6">Create Account</h2>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Email</label>
+                    <input type="email" id="signupEmail"
+                        class="w-full bg-[#1E1E1E] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors text-white"
+                        placeholder="name@example.com">
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Password</label>
+                    <input type="password" id="signupPassword"
+                        class="w-full bg-[#1E1E1E] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors text-white"
+                        placeholder="••••••••">
+                    <p class="text-xs text-gray-500 mt-1">Min 8 chars, uppercase, lowercase, number</p>
+                </div>
+
+                <button onclick="handleSignup()"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-xl transition-all shadow-lg shadow-blue-600/20 mt-2">
+                    Sign Up
+                </button>
+            </div>
+
+            <p class="text-center text-gray-400 text-sm mt-6">
+                Already have an account?
+                <button onclick="toggleForm('login')" class="text-blue-400 font-medium hover:text-blue-300">Sign
+                    In</button>
+            </p>
+        </div>
+
+        <!-- Verification Form (Hidden) -->
+        <div id="verifyForm" class="glass rounded-3xl p-8 hidden">
+            <h2 class="text-xl font-semibold mb-2">Verify Email</h2>
+            <p class="text-gray-400 text-sm mb-6">We sent a code to your email</p>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Verification Code</label>
+                    <input type="text" id="verifyCode"
+                        class="w-full bg-[#1E1E1E] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors text-white text-center tracking-widest text-xl"
+                        placeholder="123456">
+                </div>
+
+                <button onclick="handleVerify()"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-xl transition-all shadow-lg shadow-blue-600/20 mt-2">
+                    Verify & Login
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 flex-col">
+            <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500 mb-4"></div>
+            <button onclick="showLoading(false)" class="text-gray-400 text-sm hover:text-white">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        // AWS Cognito Configuration
+        const poolData = {
+            UserPoolId: 'ap-southeast-1_arzrQDNzT',
+            ClientId: '22fek7rj3jm0chato5vbpf5es3'
+        };
+
+        // Helper to show/hide forms
+        function toggleForm(formName) {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('signupForm').classList.add('hidden');
+            document.getElementById('verifyForm').classList.add('hidden');
+
+            document.getElementById(formName + 'Form').classList.remove('hidden');
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'flex' : 'none';
+        }
+
+        function showAlert(message, isError = false) {
+            alert(message);
+        }
+
+        // --- COGNITO LOGIC ---
+
+        function handleSignup() {
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+
+            if (!email || !password) {
+                showAlert("Please fill in all fields", true);
+                return;
+            }
+
+            if (!navigator.onLine) {
+                showAlert("No internet connection. Please check your network.", true);
+                return;
+            }
+
+            showLoading(true);
+
+            // Check if SDK loaded
+            if (typeof AmazonCognitoIdentity === 'undefined') {
+                showLoading(false);
+                showAlert("Cognito SDK not loaded. Please check internet connection and restart app.", true);
+                return;
+            }
+
+            try {
+                var userPool = new AmazonCognitoIdentity.CognitoUserPool(poolData);
+
+                var attributeList = [];
+                var dataEmail = {
+                    Name: 'email',
+                    Value: email
+                };
+                var attributeEmail = new AmazonCognitoIdentity.CognitoUserAttribute(dataEmail);
+                attributeList.push(attributeEmail);
+
+                // Add timeout
+                const timeoutId = setTimeout(() => {
+                    showLoading(false);
+                    showAlert("Request timed out. Please try again.", true);
+                }, 15000);
+
+                userPool.signUp(email, password, attributeList, null, function (err, result) {
+                    clearTimeout(timeoutId);
+                    showLoading(false);
+                    if (err) {
+                        console.error(err);
+                        showAlert(err.message || JSON.stringify(err), true);
+                        return;
+                    }
+
+                    // Signup success, move to verification
+                    localStorage.setItem('temp_email', email);
+                    toggleForm('verify');
+                });
+            } catch (e) {
+                showLoading(false);
+                console.error(e);
+                showAlert("Error initializing sign up: " + e.message, true);
+            }
+        }
+
+        function handleVerify() {
+            const code = document.getElementById('verifyCode').value;
+            const email = localStorage.getItem('temp_email');
+
+            if (!code || !email) {
+                showAlert("Missing information", true);
+                return;
+            }
+
+            showLoading(true);
+
+            try {
+                var userPool = new AmazonCognitoIdentity.CognitoUserPool(poolData);
+                var userData = {
+                    Username: email,
+                    Pool: userPool
+                };
+
+                var cognitoUser = new AmazonCognitoIdentity.CognitoUser(userData);
+
+                cognitoUser.confirmRegistration(code, true, function (err, result) {
+                    showLoading(false);
+                    if (err) {
+                        console.error(err);
+                        showAlert(err.message || JSON.stringify(err), true);
+                        return;
+                    }
+
+                    showAlert("Verification successful! Please sign in.");
+                    toggleForm('login');
+                    document.getElementById('loginEmail').value = email;
+                });
+            } catch (e) {
+                showLoading(false);
+                showAlert("Error verifying: " + e.message, true);
+            }
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                showAlert("Please fill in all fields", true);
+                return;
+            }
+
+            showLoading(true);
+
+            if (typeof AmazonCognitoIdentity === 'undefined') {
+                showLoading(false);
+                showAlert("Cognito SDK not loaded.", true);
+                return;
+            }
+
+            try {
+                var authenticationData = {
+                    Username: email,
+                    Password: password,
+                };
+                var authenticationDetails = new AmazonCognitoIdentity.AuthenticationDetails(authenticationData);
+
+                var userPool = new AmazonCognitoIdentity.CognitoUserPool(poolData);
+                var userData = {
+                    Username: email,
+                    Pool: userPool
+                };
+                var cognitoUser = new AmazonCognitoIdentity.CognitoUser(userData);
+
+                cognitoUser.authenticateUser(authenticationDetails, {
+                    onSuccess: function (result) {
+                        showLoading(false);
+                        var accessToken = result.getAccessToken().getJwtToken();
+                        var idToken = result.getIdToken().getJwtToken();
+                        var userId = result.getIdToken().payload.sub;
+
+                        console.log("Login successful. User ID:", userId);
+
+                        if (window.AndroidApp) {
+                            window.AndroidApp.onLoginSuccess(userId, email);
+                        } else {
+                            console.warn("AndroidApp interface not found. Testing mode?");
+                            localStorage.setItem('user_id', userId);
+                            window.location.href = 'home_dashboard.html';
+                        }
+                    },
+
+                    onFailure: function (err) {
+                        showLoading(false);
+                        console.error(err);
+                        showAlert(err.message || JSON.stringify(err), true);
+                    }
+                });
+            } catch (e) {
+                showLoading(false);
+                showAlert("Error logging in: " + e.message, true);
+            }
+        }
+    </script>
+</body>
+
+</html>

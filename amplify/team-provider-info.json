@@ -1,0 +1,23 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-smartscan-dev-efc41-authRole",
+      "UnauthRoleArn": "arn:aws:iam::066028475960:role/amplify-smartscan-dev-efc41-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::066028475960:role/amplify-smartscan-dev-efc41-authRole",
+      "Region": "ap-southeast-1",
+      "DeploymentBucketName": "amplify-smartscan-dev-efc41-deployment",
+      "UnauthRoleName": "amplify-smartscan-dev-efc41-unauthRole",
+      "StackName": "amplify-smartscan-dev-efc41",
+      "StackId": "arn:aws:cloudformation:ap-southeast-1:066028475960:stack/amplify-smartscan-dev-efc41/c29f0d30-c814-11f0-911c-021d945f33f3",
+      "AmplifyAppId": "d2u0wutx2o10cn"
+    },
+    "categories": {
+      "auth": {
+        "smartscand597593b": {}
+      },
+      "storage": {
+        "smartscanstorage": {}
+      }
+    }
+  }
+}
